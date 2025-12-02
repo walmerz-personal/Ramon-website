@@ -1,0 +1,111 @@
+.audio-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-white);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding: var(--spacing-sm) 0;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.player-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.track-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+}
+
+.track-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--color-navy);
+    font-size: 0.9rem;
+}
+
+.track-artist {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--color-navy);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    color: var(--color-gold);
+}
+
+.play-btn {
+    background-color: var(--color-navy);
+    color: var(--color-gold);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+.play-btn:hover {
+    background-color: var(--color-gold);
+    color: var(--color-navy);
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-secondary);
+    min-width: 150px;
+}
+
+.volume-slider {
+    width: 100px;
+    height: 4px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.volume-level {
+    height: 100%;
+    background-color: var(--color-navy);
+    border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+    .audio-player {
+        padding: var(--spacing-xs) 0;
+    }
+
+    .track-artist {
+        display: none;
+    }
+
+    .volume-control {
+        display: none;
+    }
+}

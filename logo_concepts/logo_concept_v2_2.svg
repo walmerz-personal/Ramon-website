@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#ffffff"/>
+  
+  <g transform="translate(120, 80)">
+    <!-- Geometric R -->
+    <path d="M0,100 V0 H60 C90,0 90,50 60,50 H20 M60,50 L100,100" stroke="#000000" stroke-width="12" fill="none" stroke-linecap="square"/>
+    
+    <!-- Geometric C (sharing space) -->
+    <path d="M160,20 C140,0 120,0 100,20 C80,40 80,80 100,100 C120,120 150,120 170,100" stroke="#000000" stroke-width="12" fill="none" stroke-linecap="square"/>
+    
+    <!-- Accent Dot -->
+    <circle cx="170" cy="20" r="10" fill="#D32F2F"/>
+    
+    <!-- Name -->
+    <text x="0" y="160" font-family="Arial, sans-serif" font-size="24" fill="#333333" font-weight="bold" letter-spacing="2">RAMON CATALAN</text>
+    <text x="0" y="185" font-family="Arial, sans-serif" font-size="14" fill="#666666" letter-spacing="1">CONDUCTOR & COMPOSER</text>
+  </g>
+</svg>

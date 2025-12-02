@@ -1,0 +1,99 @@
+.contact-header {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+}
+
+.contact-header h1 {
+    color: var(--color-gold);
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.contact-content {
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--spacing-xl);
+}
+
+.info-card {
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-lg);
+    border-radius: 4px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.info-card h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-navy);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-secondary);
+}
+
+.info-item .icon {
+    color: var(--color-gold);
+}
+
+.info-item a {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.info-item a:hover {
+    color: var(--color-navy);
+}
+
+.faq-section h3 {
+    margin-bottom: var(--spacing-md);
+}
+
+.faq-item {
+    margin-bottom: var(--spacing-md);
+}
+
+.faq-item h4 {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-navy);
+}
+
+.faq-item p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.booking-section h2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.form-intro {
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-section {
+        order: -1;
+        /* Show form first on mobile? Or keep standard order. Let's keep standard. */
+    }
+}

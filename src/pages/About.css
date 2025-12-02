@@ -1,0 +1,137 @@
+.about-hero {
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.about-hero h1 {
+    margin: 0;
+    color: var(--color-navy);
+}
+
+.about-content {
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.bio-intro {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--color-navy);
+    margin-bottom: var(--spacing-xl);
+    max-width: 800px;
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+.bio-text h3 {
+    color: var(--color-gold);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.5rem;
+}
+
+.bio-text p {
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.highlights-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--spacing-lg);
+}
+
+.highlights-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+}
+
+.highlights-list li::before {
+    content: "•";
+    color: var(--color-gold);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.bio-quote {
+    border-left: 4px solid var(--color-gold);
+    padding-left: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    font-style: italic;
+    color: var(--color-navy);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+}
+
+.bio-quote cite {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+    font-style: normal;
+    color: var(--color-text-secondary);
+}
+
+.sidebar-card {
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-lg);
+    border-radius: 4px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.sidebar-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.sidebar-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.full-width {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-navy);
+    font-weight: 600;
+}
+
+.stat-item .icon {
+    color: var(--color-gold);
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .bio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-sidebar {
+        order: -1;
+        /* Show stats/download first on mobile? Or last. Let's keep last. */
+        order: 1;
+    }
+}

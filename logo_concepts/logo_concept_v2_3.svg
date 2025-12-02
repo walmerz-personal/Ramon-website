@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0D47A1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#42A5F5;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#f5f5f5"/>
+  
+  <g transform="translate(100, 50)">
+    <!-- Abstract Flow Shape -->
+    <path d="M50,150 C50,50 100,50 100,100 C100,150 150,150 150,50" stroke="url(#blueGradient)" stroke-width="15" fill="none" stroke-linecap="round"/>
+    
+    <!-- Secondary Curve -->
+    <path d="M70,120 C90,140 130,140 150,120" stroke="#0D47A1" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+    
+    <!-- Text -->
+    <text x="200" y="100" font-family="Helvetica, sans-serif" font-size="40" fill="#333" font-weight="300">RAMON</text>
+    <text x="200" y="140" font-family="Helvetica, sans-serif" font-size="40" fill="#0D47A1" font-weight="bold">CATALAN</text>
+  </g>
+</svg>
