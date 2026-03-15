@@ -29,15 +29,6 @@ Space: Appropriate for solo piano performance or orchestral conducting
 
 REPERTOIRE HIGHLIGHTS
 --------------------
-• Chopin: Complete Nocturnes, Ballades, Scherzi
-• Liszt: Hungarian Rhapsodies, Transcendental Etudes
-• Rachmaninoff: Piano Concertos, Preludes
-• Original Compositions: "Eclipse", "Solitude"
-• Sacred Music: Extensive liturgical repertoire
+Proficient in classical, opera, symphony orchestra, piano solo, sacred music, conducting, and more.
 
-MEDIA ASSETS
------------
-High-resolution photos and videos available upon request.
-Visit www.ramoncatalan.com/media for samples.
-
-© 2025 Ramon Catalan. All rights reserved.
+© 2026 Ramon Catalan. All rights reserved.

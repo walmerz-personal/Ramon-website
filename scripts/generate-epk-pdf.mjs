@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import puppeteer from 'puppeteer';
@@ -7,6 +7,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const README_PATH = join(ROOT, 'public', 'press-kit', 'README.txt');
 const OUTPUT_PATH = join(ROOT, 'public', 'press-kit.pdf');
+const FAVICON_PATH = join(ROOT, 'public', 'favicon.svg');
+const HEADSHOT_PATH_JPG = join(ROOT, 'public', 'press-kit', 'headshot.jpg');
+const HEADSHOT_PATH_PNG = join(ROOT, 'public', 'press-kit', 'headshot.png');
 
 /**
  * Parse README.txt into { title, sections: [ { heading, body } ] }.
@@ -37,7 +40,7 @@ function parseReadme(text) {
         i++;
       }
       const body = bodyLines.join('\n').trim();
-      if (body) sections.push({ heading, body });
+      if (body && heading !== 'MEDIA ASSETS') sections.push({ heading, body });
       continue;
     }
     i++;
@@ -91,7 +94,16 @@ function formatBody(body) {
   return parts.join('\n');
 }
 
-function buildHtml(data) {
+function fileToDataUrl(filePath, mime) {
+  try {
+    const buf = readFileSync(filePath);
+    return `data:${mime};base64,${buf.toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
+function buildHtml(data, { faviconDataUrl, headshotDataUrl } = {}) {
   const { title, sections } = data;
   const sectionsHtml = sections
     .map(
@@ -122,7 +134,7 @@ function buildHtml(data) {
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0 40px 32px;
+      padding: 48px 40px 32px;
       font-family: var(--font-sans);
       font-size: 11px;
       line-height: 1.5;
@@ -131,13 +143,36 @@ function buildHtml(data) {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
+    .epk-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .epk-logo {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .epk-headshot {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .epk-title-wrap {
+      flex: 1;
+      text-align: center;
+    }
     .epk-title {
       font-family: var(--font-serif);
       font-size: 22px;
       font-weight: 700;
       text-align: center;
       color: var(--color-text-primary);
-      margin: 0 0 28px 0;
+      margin: 0 0 0 0;
       padding-bottom: 16px;
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
@@ -187,9 +222,13 @@ function buildHtml(data) {
   </style>
 </head>
 <body>
-  <h1 class="epk-title">${escapeHtml(title)}</h1>
+  <div class="epk-header">
+    ${faviconDataUrl ? `<img src="${faviconDataUrl}" alt="RC" class="epk-logo" />` : '<span></span>'}
+    <h1 class="epk-title-wrap"><span class="epk-title">${escapeHtml(title)}</span></h1>
+    ${headshotDataUrl ? `<img src="${headshotDataUrl}" alt="Ramon Catalan" class="epk-headshot" />` : '<span></span>'}
+  </div>
   ${sectionsHtml}
-  <div class="epk-footer">© 2025 Ramon Catalan. All rights reserved.</div>
+  <div class="epk-footer">© 2026 Ramon Catalan. All rights reserved.</div>
 </body>
 </html>`;
 }
@@ -197,7 +236,15 @@ function buildHtml(data) {
 async function main() {
   const readme = readFileSync(README_PATH, 'utf8');
   const data = parseReadme(readme);
-  const html = buildHtml(data);
+
+  const faviconSvg = readFileSync(FAVICON_PATH, 'utf8');
+  const faviconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(faviconSvg);
+
+  let headshotDataUrl = null;
+  if (existsSync(HEADSHOT_PATH_JPG)) headshotDataUrl = fileToDataUrl(HEADSHOT_PATH_JPG, 'image/jpeg');
+  else if (existsSync(HEADSHOT_PATH_PNG)) headshotDataUrl = fileToDataUrl(HEADSHOT_PATH_PNG, 'image/png');
+
+  const html = buildHtml(data, { faviconDataUrl, headshotDataUrl });
 
   const browser = await puppeteer.launch({ headless: true });
   try {
@@ -208,7 +255,7 @@ async function main() {
       path: OUTPUT_PATH,
       format: 'A4',
       printBackground: true,
-      margin: { top: '24px', right: '24px', bottom: '24px', left: '24px' },
+      margin: { top: '36px', right: '24px', bottom: '24px', left: '24px' },
     });
     console.log('Wrote', OUTPUT_PATH);
   } finally {
