@@ -1,6 +1,6 @@
 .services-header {
     background-color: var(--color-navy);
-    color: var(--color-white);
+    color: var(--color-text-primary);
     padding: var(--spacing-xl) 0;
     text-align: center;
 }
@@ -26,10 +26,11 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-xl);
-    background-color: var(--color-white);
+    background-color: var(--color-bg-card);
     padding: var(--spacing-xl);
     border-radius: 4px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .service-item.reverse {
@@ -53,7 +54,7 @@
 }
 
 .service-info h2 {
-    color: var(--color-navy);
+    color: var(--color-text-primary);
     margin-bottom: var(--spacing-md);
     font-size: 1.8rem;
 }
@@ -82,5 +83,106 @@
 
     .service-info p {
         font-size: 1rem;
+    }
+}
+
+/* Commissions subsection (merged from Commissions page) */
+.services-commissions-section {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.services-commissions-section .commissions-h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-gold);
+    text-align: center;
+}
+
+.services-commissions-section .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.services-commissions-section .offer-card {
+    background-color: var(--color-bg-card);
+    padding: var(--spacing-lg);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+}
+
+.services-commissions-section .offer-icon {
+    color: var(--color-gold);
+    margin-bottom: var(--spacing-md);
+}
+
+.services-commissions-section .offer-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+
+.services-commissions-section .offer-card p {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.services-commissions-section .commissions-process {
+    margin-bottom: var(--spacing-xl);
+}
+
+.services-commissions-section .process-list {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    color: var(--color-text-secondary);
+    line-height: 2;
+}
+
+.services-commissions-section .process-list li {
+    margin-bottom: 0.5rem;
+}
+
+.services-commissions-section .commissions-cta {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.services-commissions-section .commissions-cta p {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-primary);
+}
+
+.services-commissions-section .btn-commissions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-gold);
+    color: var(--color-black);
+    padding: 1rem 2rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    transition: all var(--transition-normal);
+}
+
+.services-commissions-section .btn-commissions:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-black);
+}
+
+@media (max-width: 768px) {
+    .services-commissions-section .offers-grid {
+        grid-template-columns: 1fr;
     }
 }

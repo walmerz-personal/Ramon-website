@@ -1,8 +1,9 @@
 .booking-form {
-    background-color: var(--color-white);
+    background-color: var(--color-bg-card);
     padding: var(--spacing-lg);
     border-radius: 4px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     max-width: 600px;
     margin: 0 auto;
 }
@@ -24,7 +25,7 @@ label {
     display: block;
     font-family: var(--font-sans);
     font-weight: 600;
-    color: var(--color-navy);
+    color: var(--color-text-primary);
     margin-bottom: var(--spacing-xs);
     font-size: 0.9rem;
 }
@@ -34,10 +35,12 @@ select,
 textarea {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 2px;
     font-family: var(--font-sans);
     font-size: 1rem;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
     transition: border-color var(--transition-fast);
 }
 
@@ -50,8 +53,8 @@ textarea:focus {
 
 .submit-btn {
     width: 100%;
-    background-color: var(--color-navy);
-    color: var(--color-white);
+    background-color: var(--color-gold);
+    color: var(--color-black);
     border: none;
     padding: 1rem;
     font-family: var(--font-sans);
@@ -64,8 +67,8 @@ textarea:focus {
 }
 
 .submit-btn:hover {
-    background-color: var(--color-gold);
-    color: var(--color-navy);
+    background-color: var(--color-text-primary);
+    color: var(--color-black);
 }
 
 @media (max-width: 600px) {

@@ -16,7 +16,7 @@ CAREER HIGHLIGHTS
 
 CONTACT INFORMATION
 ------------------
-Email: info@ramoncatalan.com
+Email: ramoncatalan08@gmail.com
 Website: www.ramoncatalan.com
 Location: New York, NY (Available Worldwide)
 

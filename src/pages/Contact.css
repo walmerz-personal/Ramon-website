@@ -1,6 +1,6 @@
 .contact-header {
     background-color: var(--color-navy);
-    color: var(--color-white);
+    color: var(--color-text-primary);
     padding: var(--spacing-xl) 0;
     text-align: center;
 }
@@ -26,15 +26,16 @@
 }
 
 .info-card {
-    background-color: var(--color-bg-secondary);
+    background-color: var(--color-bg-card);
     padding: var(--spacing-lg);
     border-radius: 4px;
     margin-bottom: var(--spacing-lg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .info-card h3 {
     margin-bottom: var(--spacing-md);
-    color: var(--color-navy);
+    color: var(--color-text-primary);
 }
 
 .info-item {
@@ -55,7 +56,7 @@
 }
 
 .info-item a:hover {
-    color: var(--color-navy);
+    color: var(--color-gold);
 }
 
 .faq-section h3 {
@@ -69,7 +70,7 @@
 .faq-item h4 {
     font-size: 1rem;
     margin-bottom: var(--spacing-xs);
-    color: var(--color-navy);
+    color: var(--color-text-primary);
 }
 
 .faq-item p {
@@ -80,6 +81,7 @@
 
 .booking-section h2 {
     margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
 }
 
 .form-intro {

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#ffffff"/>
+  <g transform="translate(200, 150)">
+    <!-- This design mimics the RF logo's connected strokes closely -->
+    
+    <!-- The R Stem -->
+    <path d="M-60,-80 V80" stroke="#000" stroke-width="18" fill="none" stroke-linecap="butt"/>
+    
+    <!-- The R Bowl connecting to C -->
+    <path d="M-60,-80 H0 C40,-80 40,-20 0,-20 H-60" stroke="#000" stroke-width="18" fill="none" stroke-linecap="butt"/>
+    
+    <!-- The R Leg becoming the C bottom -->
+    <path d="M-20,-20 L20,80 H60 C90,80 90,40 80,20" stroke="#000" stroke-width="18" fill="none" stroke-linecap="butt"/>
+    
+    <!-- The C Top -->
+    <path d="M80,-20 C90,-40 90,-80 60,-80 H20" stroke="#000" stroke-width="18" fill="none" stroke-linecap="butt"/>
+    
+    <!-- Musical Note Head hidden in the negative space or as a period -->
+    <circle cx="100" cy="70" r="12" fill="#000"/>
+    
+  </g>
+</svg>

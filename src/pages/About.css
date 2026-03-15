@@ -2,12 +2,12 @@
     background-color: var(--color-bg-secondary);
     padding: var(--spacing-xl) 0;
     text-align: center;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .about-hero h1 {
     margin: 0;
-    color: var(--color-navy);
+    color: var(--color-text-primary);
 }
 
 .about-content {
@@ -17,7 +17,7 @@
 .bio-intro {
     font-size: 1.2rem;
     line-height: 1.6;
-    color: var(--color-navy);
+    color: var(--color-text-primary);
     margin-bottom: var(--spacing-xl);
     max-width: 800px;
 }
@@ -67,7 +67,7 @@
     padding-left: var(--spacing-md);
     margin: var(--spacing-lg) 0;
     font-style: italic;
-    color: var(--color-navy);
+    color: var(--color-text-primary);
     font-family: var(--font-serif);
     font-size: 1.2rem;
 }
@@ -82,10 +82,11 @@
 }
 
 .sidebar-card {
-    background-color: var(--color-bg-secondary);
+    background-color: var(--color-bg-card);
     padding: var(--spacing-lg);
     border-radius: 4px;
     margin-bottom: var(--spacing-lg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .sidebar-card h3 {
@@ -105,23 +106,6 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-}
-
-.stat-item {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-md);
-    color: var(--color-navy);
-    font-weight: 600;
-}
-
-.stat-item .icon {
-    color: var(--color-gold);
-}
-
-.stat-item:last-child {
-    margin-bottom: 0;
 }
 
 @media (max-width: 768px) {

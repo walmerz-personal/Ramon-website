@@ -1,13 +1,38 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Youtube, Music, Mail } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Linkedin, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import './Footer.css';
 
+const MAILING_LIST_SCRIPT_URL = import.meta.env.VITE_MAILING_LIST_SCRIPT_URL || '';
+
 const Footer = () => {
     const { language } = useLanguage();
+    const [email, setEmail] = useState('');
+    const [status, setStatus] = useState('idle'); // idle | loading | success | error
 
     const currentYear = new Date().getFullYear();
+
+    const handleMailingListSubmit = async (e) => {
+        e.preventDefault();
+        if (!email.trim() || !MAILING_LIST_SCRIPT_URL) {
+            if (!MAILING_LIST_SCRIPT_URL) setStatus('error');
+            return;
+        }
+        setStatus('loading');
+        try {
+            await fetch(MAILING_LIST_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ email: email.trim() }),
+            });
+            // Form POST avoids CORS preflight; assume success if no throw
+            setEmail('');
+            setStatus('success');
+        } catch {
+            setStatus('error');
+        }
+    };
 
     return (
         <footer className="footer">
@@ -26,16 +51,29 @@ const Footer = () => {
                             <p className="newsletter-title">
                                 {language === 'en' ? 'Join the mailing list' : 'Únete a la lista de correo'}
                             </p>
-                            <form className="email-form" onSubmit={(e) => e.preventDefault()}>
+                            <form className="email-form" onSubmit={handleMailingListSubmit}>
                                 <input
                                     type="email"
                                     placeholder={language === 'en' ? 'Email Address' : 'Correo Electrónico'}
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    disabled={status === 'loading'}
                                     required
                                 />
-                                <button type="submit">
+                                <button type="submit" disabled={status === 'loading'} aria-label={language === 'en' ? 'Subscribe' : 'Suscribirse'}>
                                     <Mail size={16} />
                                 </button>
                             </form>
+                            {status === 'success' && (
+                                <p className="newsletter-message newsletter-success">
+                                    {language === 'en' ? "You're on the list!" : '¡Estás en la lista!'}
+                                </p>
+                            )}
+                            {status === 'error' && (
+                                <p className="newsletter-message newsletter-error">
+                                    {language === 'en' ? 'Something went wrong. Try again.' : 'Algo salió mal. Inténtalo de nuevo.'}
+                                </p>
+                            )}
                         </div>
                     </div>
 
@@ -45,19 +83,18 @@ const Footer = () => {
                         <ul className="footer-links">
                             <li><Link to="/about">{language === 'en' ? 'Biography' : 'Biografía'}</Link></li>
                             <li><Link to="/performances">{language === 'en' ? 'Concerts' : 'Conciertos'}</Link></li>
-                            <li><Link to="/media">{language === 'en' ? 'Music & Video' : 'Música y Video'}</Link></li>
-                            <li><Link to="/store">{language === 'en' ? 'Store' : 'Tienda'}</Link></li>
+                            <li><Link to="/services">{language === 'en' ? 'Services' : 'Servicios'}</Link></li>
                         </ul>
                     </div>
 
-                    {/* Booking */}
+                    {/* Booking & Commissions */}
                     <div className="footer-section booking-section">
-                        <h4>{language === 'en' ? 'Booking' : 'Contrataciones'}</h4>
+                        <h4>{language === 'en' ? 'Booking & Commissions' : 'Contrataciones y Encargos'}</h4>
                         <ul className="footer-links">
-                            <li><Link to="/contact?type=concert">{language === 'en' ? 'Concert Venues' : 'Salas de Concierto'}</Link></li>
-                            <li><Link to="/contact?type=private">{language === 'en' ? 'Private Events' : 'Eventos Privados'}</Link></li>
-                            <li><Link to="/contact?type=sacred">{language === 'en' ? 'Sacred Music' : 'Música Sacra'}</Link></li>
-                            <li><a href="/press-kit.zip" download>{language === 'en' ? 'Download EPK' : 'Descargar EPK'}</a></li>
+                            <li><Link to="/contact?type=concert">{language === 'en' ? 'Book a performance' : 'Reservar actuación'}</Link></li>
+                            <li><Link to="/contact?type=commission">{language === 'en' ? 'Commission work' : 'Encargar obra'}</Link></li>
+                            <li><Link to="/contact?type=private">{language === 'en' ? 'Private events' : 'Eventos privados'}</Link></li>
+                            <li><a href="/press-kit.pdf" download>{language === 'en' ? 'Download EPK' : 'Descargar EPK'}</a></li>
                         </ul>
                     </div>
 
@@ -65,10 +102,10 @@ const Footer = () => {
                     <div className="footer-section social-section">
                         <h4>{language === 'en' ? 'Follow' : 'Síguenos'}</h4>
                         <div className="social-icons">
-                            <a href="https://facebook.com/ramoncatalanmusic" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={20} /></a>
-                            <a href="https://instagram.com/ramoncatalanmusic" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={20} /></a>
-                            <a href="https://youtube.com/@ramoncatalanmusic" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube size={20} /></a>
-                            <a href="https://open.spotify.com/artist/ramoncatalan" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><Music size={20} /></a>
+                            <a href="https://www.facebook.com/profile.php?id=100063706984794" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={20} /></a>
+                            <a href="https://www.instagram.com/ramoncatalan75/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={20} /></a>
+                            <a href="https://www.youtube.com/@Catalan1975" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube size={20} /></a>
+                            <a href="https://www.linkedin.com/in/ramoncatalan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
                         </div>
                     </div>
                 </div>

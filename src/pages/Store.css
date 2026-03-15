@@ -1,6 +1,6 @@
 .store-header {
     background-color: var(--color-navy);
-    color: var(--color-white);
+    color: var(--color-text-primary);
     padding: var(--spacing-xl) 0;
     text-align: center;
 }
@@ -21,7 +21,7 @@
 }
 
 .product-card {
-    background-color: var(--color-white);
+    background-color: var(--color-bg-card);
     border-radius: 4px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
@@ -55,7 +55,7 @@
     position: absolute;
     top: 10px;
     right: 10px;
-    background-color: rgba(10, 25, 47, 0.8);
+    background-color: rgba(0, 0, 0, 0.7);
     color: var(--color-gold);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
@@ -77,7 +77,7 @@
 .product-details h3 {
     font-size: 1.1rem;
     margin-bottom: var(--spacing-xs);
-    color: var(--color-navy);
+    color: var(--color-text-primary);
 }
 
 .product-desc {
@@ -98,12 +98,12 @@
     font-family: var(--font-serif);
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--color-navy);
+    color: var(--color-gold);
 }
 
 .btn-cart {
     background-color: var(--color-gold);
-    color: var(--color-navy);
+    color: var(--color-black);
     border: none;
     display: flex;
     align-items: center;
@@ -113,6 +113,6 @@
 }
 
 .btn-cart:hover {
-    background-color: var(--color-navy);
-    color: var(--color-gold);
+    background-color: var(--color-text-primary);
+    color: var(--color-black);
 }

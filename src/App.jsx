@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/Header';
@@ -8,7 +8,6 @@ import AudioPlayer from './components/AudioPlayer';
 import Home from './pages/Home';
 import About from './pages/About';
 import Performances from './pages/Performances';
-import Media from './pages/Media';
 import Store from './pages/Store';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
@@ -25,7 +24,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/performances" element={<Performances />} />
-                <Route path="/media" element={<Media />} />
+                <Route path="/commissions" element={<Navigate to="/services#commissions" replace />} />
                 <Route path="/store" element={<Store />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/contact" element={<Contact />} />

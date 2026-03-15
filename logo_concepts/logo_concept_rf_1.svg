@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#ffffff"/>
+  <g transform="translate(75, 75)">
+    <!-- The 'R' with a missing vertical stem, replaced by a piano key shape -->
+    <!-- Vertical stem of R -->
+    <rect x="20" y="20" width="15" height="110" fill="#000"/>
+    <!-- Bowl of R -->
+    <path d="M35,20 H70 C95,20 95,70 70,70 H35" stroke="#000" stroke-width="15" fill="none" stroke-linecap="square"/>
+    <!-- Leg of R -->
+    <path d="M70,70 L100,130" stroke="#000" stroke-width="15" fill="none" stroke-linecap="square"/>
+    
+    <!-- The 'C' interlocking -->
+    <!-- The C is positioned to look like it's part of the same flow -->
+    <path d="M130,40 C110,20 90,20 70,40" stroke="#000" stroke-width="15" fill="none" stroke-linecap="square"/> 
+    <path d="M130,110 C110,130 90,130 70,110" stroke="#000" stroke-width="15" fill="none" stroke-linecap="square"/>
+    <!-- Vertical part of C is missing/implied or formed by the R's leg -->
+    
+    <!-- Piano Keys Motif at the bottom -->
+    <rect x="20" y="140" width="10" height="30" fill="#000"/>
+    <rect x="35" y="140" width="10" height="30" fill="#000"/>
+    <rect x="50" y="140" width="10" height="30" fill="#000"/>
+    
+    <!-- Refined Interlock attempt -->
+    <!-- Let's try a true RF style where lines are cut -->
+    <mask id="cut">
+      <rect width="200" height="200" fill="white"/>
+      <path d="M60,60 L110,140" stroke="black" stroke-width="20"/>
+    </mask>
+  </g>
+  
+  <!-- Let's redraw a cleaner version in a new group to ensure it looks like the RF logo -->
+  <g transform="translate(150, 150) scale(1.5)">
+     <!-- R shape -->
+     <path d="M-40,-50 V50 M-40,-10 H0 C20,-10 20,-50 0,-50 H-40 M0,-10 L30,50" stroke="#000" stroke-width="8" fill="none" stroke-linecap="butt"/>
+     
+     <!-- C shape interlocking -->
+     <!-- We cut the C where it meets the R -->
+     <path d="M40,-30 C30,-50 0,-50 -10,-40" stroke="#000" stroke-width="8" fill="none"/>
+     <path d="M40,30 C30,50 0,50 -10,40" stroke="#000" stroke-width="8" fill="none"/>
+     <path d="M-15,-20 V20" stroke="#000" stroke-width="8" fill="none"/>
+     
+     <!-- Piano Key hint in the negative space of C -->
+     <rect x="15" y="-10" width="6" height="20" fill="#000"/>
+  </g>
+</svg>

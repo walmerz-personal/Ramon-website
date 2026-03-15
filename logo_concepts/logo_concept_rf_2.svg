@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#ffffff"/>
+  <g transform="translate(150, 150) scale(1.2)">
+    <!-- Elegant Serif R -->
+    <!-- Vertical stem with a gap -->
+    <path d="M-50,-60 V60" stroke="#000" stroke-width="0" fill="none"/> <!-- Guide -->
+    <path d="M-50,-60 V-10 M-50,20 V60" stroke="#000" stroke-width="10" fill="none" stroke-linecap="square"/>
+    
+    <!-- Bowl -->
+    <path d="M-50,-60 H-10 C20,-60 20,-10 -10,-10 H-50" stroke="#000" stroke-width="10" fill="none"/>
+    
+    <!-- Leg turning into C -->
+    <path d="M-10,-10 L20,60" stroke="#000" stroke-width="10" fill="none"/>
+    
+    <!-- The C wrapping around -->
+    <path d="M50,-20 C40,-50 0,-60 -20,-50" stroke="#000" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M50,20 C40,50 0,60 -20,50" stroke="#000" stroke-width="10" fill="none" stroke-linecap="round"/>
+    
+    <!-- Conductor Baton Line connecting them -->
+    <path d="M-60,0 Q0,0 60,0" stroke="#C5A059" stroke-width="2" fill="none"/>
+  </g>
+</svg>

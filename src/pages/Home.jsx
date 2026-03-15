@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Calendar, ArrowRight, Music, Users, Church } from 'lucide-react';
+import { ArrowRight, Music, Film } from 'lucide-react';
 import Hero from '../components/Hero';
 import SEO from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
@@ -12,30 +12,32 @@ const Home = () => {
     const credentials = [
         "Carnegie Hall",
         "Berlin Sinfonietta",
-        "Steinway Artist",
+        "Steinway Member",
         "Juilliard Trained"
     ];
 
     const services = [
         {
             icon: <Music size={40} />,
-            title: language === 'en' ? 'Concerts' : 'Conciertos',
-            desc: language === 'en' ? 'Classical piano recitals and orchestral conducting.' : 'Recitales de piano clásico y dirección orquestal.',
+            title: language === 'en' ? 'Live performances' : 'Actuaciones en vivo',
+            desc: language === 'en'
+                ? 'For concert organizers: piano recitals, orchestral conducting, and featured performances at halls and festivals.'
+                : 'Para organizadores de conciertos: recitales de piano, dirección orquestal y actuaciones en salas y festivales.',
             link: '/performances'
         },
         {
-            icon: <Users size={40} />,
-            title: language === 'en' ? 'Private Events' : 'Eventos Privados',
-            desc: language === 'en' ? 'Elegant music for weddings and corporate galas.' : 'Música elegante para bodas y galas corporativas.',
-            link: '/contact?type=private'
-        },
-        {
-            icon: <Church size={40} />,
-            title: language === 'en' ? 'Sacred Music' : 'Música Sacra',
-            desc: language === 'en' ? 'Organist and music direction for religious services.' : 'Organista y dirección musical para servicios religiosos.',
-            link: '/contact?type=sacred'
+            icon: <Film size={40} />,
+            title: language === 'en' ? 'Commissions' : 'Encargos',
+            desc: language === 'en'
+                ? 'For filmmakers and commissioners: original scores, custom composition, recording, and live performance for film and media.'
+                : 'Para cineastas y comitentes: bandas sonoras originales, composición a medida, grabación y actuación en vivo para cine y medios.',
+            link: '/services#commissions'
         }
     ];
+
+    const soundBlurb = language === 'en'
+        ? 'Charming melancholic melodies at the heart of every piece — a blend of South America\'s folkloric roots with romantic and modern soundscapes. It\'s the melodies that set this music apart.'
+        : 'Melodías melancólicas y encantadoras en el centro de cada obra — una mezcla de raíces folclóricas sudamericanas con paisajes sonoros románticos y modernos. Son las melodías lo que distingue esta música.';
 
     const testimonials = [
         {
@@ -64,6 +66,14 @@ const Home = () => {
                 </div>
             </div>
 
+            {/* Sound / Music blurb */}
+            <section className="section sound-section">
+                <div className="container">
+                    <h2 className="section-title">{language === 'en' ? 'The sound' : 'El sonido'}</h2>
+                    <p className="sound-blurb">{soundBlurb}</p>
+                </div>
+            </section>
+
             {/* Authority Quote */}
             <section className="section quote-section">
                 <div className="container">
@@ -74,10 +84,10 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Services Overview */}
+            {/* Services Overview: Live + Commissions */}
             <section className="section services-section">
                 <div className="container">
-                    <h2 className="section-title">{language === 'en' ? 'Artistry & Services' : 'Arte y Servicios'}</h2>
+                    <h2 className="section-title">{language === 'en' ? 'Work with Ramon' : 'Trabajar con Ramon'}</h2>
                     <div className="services-grid">
                         {services.map((service, index) => (
                             <div key={index} className="service-card">
@@ -85,7 +95,7 @@ const Home = () => {
                                 <h3>{service.title}</h3>
                                 <p>{service.desc}</p>
                                 <Link to={service.link} className="text-link">
-                                    {language === 'en' ? 'Learn More' : 'Más Información'} <ArrowRight size={16} />
+                                    {language === 'en' ? 'Learn more' : 'Más información'} <ArrowRight size={16} />
                                 </Link>
                             </div>
                         ))}
@@ -93,55 +103,19 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Upcoming Performances Preview */}
-            <section className="section events-preview">
-                <div className="container">
-                    <h2 className="section-title">{language === 'en' ? 'Upcoming Performances' : 'Próximos Conciertos'}</h2>
-                    <div className="events-list">
-                        {/* Mock Events */}
-                        <div className="event-item">
-                            <div className="event-date">
-                                <span className="month">DEC</span>
-                                <span className="day">15</span>
-                            </div>
-                            <div className="event-details">
-                                <h3>Christmas Concert</h3>
-                                <p>St. Patrick's Cathedral, New York</p>
-                            </div>
-                            <Link to="/performances" className="btn btn-small">
-                                {language === 'en' ? 'Details' : 'Detalles'}
-                            </Link>
-                        </div>
-                        <div className="event-item">
-                            <div className="event-date">
-                                <span className="month">JAN</span>
-                                <span className="day">22</span>
-                            </div>
-                            <div className="event-details">
-                                <h3>Piano Recital: Chopin & Liszt</h3>
-                                <p>Steinway Hall, New York</p>
-                            </div>
-                            <Link to="/performances" className="btn btn-small">
-                                {language === 'en' ? 'Details' : 'Detalles'}
-                            </Link>
-                        </div>
-                    </div>
-                    <div className="center-btn">
-                        <Link to="/performances" className="btn btn-outline-dark">
-                            {language === 'en' ? 'View Full Calendar' : 'Ver Calendario Completo'}
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA Section */}
+            {/* CTA Section: two CTAs */}
             <section className="section cta-section">
                 <div className="container">
-                    <h2>{language === 'en' ? 'Book Ramon for Your Event' : 'Contrata a Ramon para tu Evento'}</h2>
-                    <p>{language === 'en' ? 'Elevate your special occasion with world-class piano music.' : 'Eleva tu ocasión especial con música de piano de clase mundial.'}</p>
-                    <Link to="/contact" className="btn btn-primary">
-                        {language === 'en' ? 'Inquire Availability' : 'Consultar Disponibilidad'}
-                    </Link>
+                    <h2>{language === 'en' ? 'Book a performance or commission work' : 'Reserva una actuación o encarga una obra'}</h2>
+                    <p>{language === 'en' ? 'For concert organizers and filmmakers — get in touch to discuss your project.' : 'Para organizadores de conciertos y cineastas — contacta para hablar de tu proyecto.'}</p>
+                    <div className="cta-actions">
+                        <Link to="/contact?type=concert" className="btn btn-primary">
+                            {language === 'en' ? 'Book a performance' : 'Reservar actuación'}
+                        </Link>
+                        <Link to="/services#commissions" className="btn btn-outline-light">
+                            {language === 'en' ? 'Commission work' : 'Encargar obra'} <ArrowRight size={16} />
+                        </Link>
+                    </div>
                 </div>
             </section>
         </div>

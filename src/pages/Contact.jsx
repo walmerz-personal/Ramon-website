@@ -30,7 +30,7 @@ const Contact = () => {
             <div className="contact-header">
                 <div className="container">
                     <h1>{language === 'en' ? 'Contact & Booking' : 'Contacto y Contrataciones'}</h1>
-                    <p>{language === 'en' ? 'Get in touch for concerts, private events, or collaborations.' : 'Póngase en contacto para conciertos, eventos privados o colaboraciones.'}</p>
+                    <p>{language === 'en' ? 'Book a live performance or commission original work for film and media. For concert organizers and filmmakers.' : 'Reserva una actuación en vivo o encarga una obra original para cine y medios. Para organizadores de conciertos y cineastas.'}</p>
                 </div>
             </div>
 
@@ -41,7 +41,7 @@ const Contact = () => {
                             <h3>{language === 'en' ? 'Direct Contact' : 'Contacto Directo'}</h3>
                             <div className="info-item">
                                 <Mail className="icon" size={20} />
-                                <a href="mailto:info@ramoncatalan.com">info@ramoncatalan.com</a>
+                                <a href="mailto:ramoncatalan08@gmail.com">ramoncatalan08@gmail.com</a>
                             </div>
                             <div className="info-item">
                                 <MapPin className="icon" size={20} />
@@ -67,11 +67,11 @@ const Contact = () => {
                     </div>
 
                     <div className="booking-section">
-                        <h2>{language === 'en' ? 'Send an Inquiry' : 'Enviar una Consulta'}</h2>
+                        <h2>{language === 'en' ? 'Send an inquiry' : 'Enviar una consulta'}</h2>
                         <p className="form-intro">
                             {language === 'en'
-                                ? 'Please fill out the form below with details about your event.'
-                                : 'Por favor complete el formulario a continuación con los detalles de su evento.'}
+                                ? 'Tell me about your event or project — concert, commission, or collaboration.'
+                                : 'Cuéntame sobre tu evento o proyecto — concierto, encargo o colaboración.'}
                         </p>
                         <BookingForm defaultType={type} />
                     </div>
