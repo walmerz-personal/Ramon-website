@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, MapPin, Clock, Ticket } from 'lucide-react';
+import { MapPin, Clock, Ticket } from 'lucide-react';
+import MediaFeature from '../components/MediaFeature';
 import { useLanguage } from '../context/LanguageContext';
-import './Performances.css';
+import './NewsEvents.css';
 
-const Performances = () => {
+const NewsEvents = () => {
     const { language } = useLanguage();
     const [filter, setFilter] = useState('all');
 
@@ -59,21 +60,32 @@ const Performances = () => {
         ? events
         : events.filter(event => event.type === filter);
 
-    const formatDate = (dateString) => {
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        return new Date(dateString).toLocaleDateString(language === 'en' ? 'en-US' : 'es-ES', options);
-    };
-
     return (
-        <div className="performances-page">
-            <div className="performances-header">
+        <div className="news-events-page">
+            <div className="news-events-header">
                 <div className="container">
-                    <h1>{language === 'en' ? 'Performances' : 'Conciertos'}</h1>
+                    <h1>{language === 'en' ? 'News and Events' : 'Noticias y Eventos'}</h1>
+                    <p className="news-events-intro">
+                        {language === 'en'
+                            ? 'Upcoming concerts, recent news, and featured performances.'
+                            : 'Próximos conciertos, noticias recientes y actuaciones destacadas.'}
+                    </p>
                 </div>
             </div>
 
-            <div className="container performances-content">
-                {/* Filters */}
+            <div className="container news-events-content">
+                <MediaFeature
+                    videoId="oSRT9QhhB5Y"
+                    photo="/images/ramon/ramon-9833059.jpg"
+                    photoAlt={language === 'en'
+                        ? 'Ramon Catalan on stage during a live performance'
+                        : 'Ramon Catalan en escena durante una actuación en vivo'}
+                    caption={language === 'en'
+                        ? 'Featured performance — watch a recent recital and original work.'
+                        : 'Actuación destacada — mira un recital reciente y una obra original.'}
+                    watchLabel={language === 'en' ? 'Watch more on YouTube' : 'Ver más en YouTube'}
+                />
+
                 <div className="filters">
                     <button
                         className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
@@ -101,7 +113,6 @@ const Performances = () => {
                     </button>
                 </div>
 
-                {/* Events List */}
                 <div className="events-grid">
                     {filteredEvents.length > 0 ? (
                         filteredEvents.map(event => (
@@ -150,4 +161,4 @@ const Performances = () => {
     );
 };
 
-export default Performances;
+export default NewsEvents;

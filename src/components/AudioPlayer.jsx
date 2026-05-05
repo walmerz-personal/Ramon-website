@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, Pause, SkipBack, SkipForward, Volume2 } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, Volume2, ChevronDown, ChevronUp } from 'lucide-react';
+
+const MINIMIZED_KEY = 'ramon-audio-player-minimized';
 import './AudioPlayer.css';
 
 // Ramon's music playlist from YouTube
@@ -31,8 +33,27 @@ const AudioPlayer = () => {
     const [isPlaying, setIsPlaying] = useState(false);
     const [trackTitle, setTrackTitle] = useState('');
     const [isReady, setIsReady] = useState(false);
+    const [minimized, setMinimized] = useState(() => {
+        try {
+            return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(MINIMIZED_KEY) === '1';
+        } catch {
+            return false;
+        }
+    });
     const playerRef = useRef(null);
     const containerRef = useRef(null);
+
+    const toggleMinimized = () => {
+        setMinimized((m) => {
+            const next = !m;
+            try {
+                sessionStorage.setItem(MINIMIZED_KEY, next ? '1' : '0');
+            } catch {
+                /* ignore */
+            }
+            return next;
+        });
+    };
 
     useEffect(() => {
         let player = null;
@@ -110,7 +131,7 @@ const AudioPlayer = () => {
     const displayTitle = trackTitle || (isReady ? 'Loading…' : 'Ramon Catalan – Music');
 
     return (
-        <div className="audio-player">
+        <div className={`audio-player${minimized ? ' audio-player--minimized' : ''}`}>
             {/* Hidden YouTube player - required for API playback */}
             <div
                 ref={containerRef}
@@ -118,9 +139,18 @@ const AudioPlayer = () => {
                 aria-hidden="true"
             />
             <div className="player-container">
-                <div className="track-info">
+                <button
+                    type="button"
+                    className="minimize-toggle"
+                    onClick={toggleMinimized}
+                    aria-expanded={!minimized}
+                    aria-label={minimized ? 'Expand music player' : 'Minimize music player'}
+                >
+                    {minimized ? <ChevronUp size={22} /> : <ChevronDown size={22} />}
+                </button>
+                <div className={`track-info${minimized ? ' track-info--compact' : ''}`}>
                     <span className="track-title">{displayTitle}</span>
-                    <span className="track-artist">{ARTIST_NAME}</span>
+                    {!minimized && <span className="track-artist">{ARTIST_NAME}</span>}
                 </div>
 
                 <div className="player-controls">
@@ -153,12 +183,14 @@ const AudioPlayer = () => {
                     </button>
                 </div>
 
-                <div className="volume-control">
-                    <Volume2 size={18} />
-                    <div className="volume-slider">
-                        <div className="volume-level" style={{ width: '70%' }}></div>
+                {!minimized && (
+                    <div className="volume-control">
+                        <Volume2 size={18} aria-hidden />
+                        <div className="volume-slider">
+                            <div className="volume-level" style={{ width: '70%' }}></div>
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </div>
     );

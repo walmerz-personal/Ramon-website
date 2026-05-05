@@ -50,6 +50,11 @@
     color: var(--color-gold);
 }
 
+.nav-link--active {
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
 .header-actions {
     display: flex;
     align-items: center;
@@ -65,7 +70,7 @@
 .header-social a {
     color: var(--color-text-secondary);
     opacity: 0.9;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), opacity var(--transition-fast);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -85,7 +90,9 @@
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    min-width: 44px;
+    min-height: 44px;
 }
 
 .lang-toggle:hover {
@@ -99,6 +106,8 @@
     border: none;
     cursor: pointer;
     color: var(--color-text-primary);
+    min-width: 44px;
+    min-height: 44px;
 }
 
 .nav-social {
@@ -152,7 +161,7 @@
     .nav-social a {
         color: var(--color-text-secondary);
         opacity: 0.9;
-        transition: all var(--transition-fast);
+        transition: color var(--transition-fast), opacity var(--transition-fast);
     }
 
     .nav-social a:hover {

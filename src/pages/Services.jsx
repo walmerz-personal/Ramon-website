@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Music, Film, Mic2, Users, Church, ArrowRight } from 'lucide-react';
+import MediaFeature from '../components/MediaFeature';
 import { useLanguage } from '../context/LanguageContext';
 import './Services.css';
 
@@ -97,11 +98,30 @@ const Services = () => {
             <div className="services-header">
                 <div className="container">
                     <h1>{language === 'en' ? 'Services' : 'Servicios'}</h1>
-                    <p>{language === 'en' ? 'Professional Musical Services' : 'Servicios Musicales Profesionales'}</p>
+                    <p className="services-header-lede">
+                        {language === 'en'
+                            ? 'Concerts, commissions, and collaborations — tell me what you are planning and we will shape it together.'
+                            : 'Conciertos, encargos y colaboraciones — cuéntame qué planeas y lo definimos juntos.'}
+                    </p>
                 </div>
             </div>
 
             <div className="container services-content">
+                <figure className="services-portrait">
+                    <img
+                        src="/images/ramon/ramon-panama-youth.jpg"
+                        alt={language === 'en'
+                            ? 'Ramon Catalan conducting the Florida International University Symphony Orchestra'
+                            : 'Ramon Catalan dirigiendo la Orquesta Sinfónica de Florida International University'}
+                        loading="lazy"
+                    />
+                    <figcaption>
+                        {language === 'en'
+                            ? 'Ramon Catalan conducting in concert'
+                            : 'Ramon Catalan dirigiendo en concierto'}
+                    </figcaption>
+                </figure>
+
                 <div className="services-list">
                     {services.map((service, index) => (
                         <div key={service.id} className={`service-item ${index % 2 !== 0 ? 'reverse' : ''}`}>
@@ -111,8 +131,12 @@ const Services = () => {
                             <div className="service-info">
                                 <h2>{service.title}</h2>
                                 <p>{service.desc}</p>
-                                <Link to={service.link} className="btn btn-outline-dark">
-                                    {language === 'en' ? 'Inquire Availability' : 'Consultar Disponibilidad'} <ArrowRight size={16} />
+                                <Link
+                                    to={service.link}
+                                    className={service.id === 'live' ? 'btn btn-primary' : 'btn btn-outline-dark'}
+                                >
+                                    {language === 'en' ? 'Inquire availability' : 'Consultar disponibilidad'}{' '}
+                                    <ArrowRight size={16} aria-hidden />
                                 </Link>
                             </div>
                         </div>
@@ -138,6 +162,23 @@ const Services = () => {
                                 <li key={index}>{step}</li>
                             ))}
                         </ol>
+                    </div>
+
+                    <div className="commissions-listen">
+                        <h2 className="commissions-h2">
+                            {language === 'en' ? 'Listen to an original composition' : 'Escucha una composición original'}
+                        </h2>
+                        <MediaFeature
+                            videoId="oSRT9QhhB5Y"
+                            photo="/images/ramon/ramon-opera-pianista.jpg"
+                            photoAlt={language === 'en'
+                                ? 'Ramon Catalan at the world premiere of opera Il Pianista Disgraziato, New York'
+                                : 'Ramon Catalan en el estreno mundial de la ópera Il Pianista Disgraziato, Nueva York'}
+                            caption={language === 'en'
+                                ? 'World premiere of Il Pianista Disgraziato, New York'
+                                : 'Estreno mundial de Il Pianista Disgraziato, Nueva York'}
+                            watchLabel={language === 'en' ? 'Watch on YouTube' : 'Ver en YouTube'}
+                        />
                     </div>
 
                     <div className="commissions-cta">

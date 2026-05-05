@@ -15,8 +15,9 @@ const Footer = () => {
 
     const handleMailingListSubmit = async (e) => {
         e.preventDefault();
-        if (!email.trim() || !MAILING_LIST_SCRIPT_URL) {
-            if (!MAILING_LIST_SCRIPT_URL) setStatus('error');
+        if (!email.trim()) return;
+        if (!MAILING_LIST_SCRIPT_URL) {
+            setStatus('error');
             return;
         }
         setStatus('loading');
@@ -52,7 +53,11 @@ const Footer = () => {
                                 {language === 'en' ? 'Join the mailing list' : 'Únete a la lista de correo'}
                             </p>
                             <form className="email-form" onSubmit={handleMailingListSubmit}>
+                                <label className="sr-only" htmlFor="newsletter-email">
+                                    {language === 'en' ? 'Email address for mailing list' : 'Correo electrónico para la lista'}
+                                </label>
                                 <input
+                                    id="newsletter-email"
                                     type="email"
                                     placeholder={language === 'en' ? 'Email Address' : 'Correo Electrónico'}
                                     value={email}
@@ -65,13 +70,19 @@ const Footer = () => {
                                 </button>
                             </form>
                             {status === 'success' && (
-                                <p className="newsletter-message newsletter-success">
+                                <p className="newsletter-message newsletter-success" role="status" aria-live="polite">
                                     {language === 'en' ? "You're on the list!" : '¡Estás en la lista!'}
                                 </p>
                             )}
                             {status === 'error' && (
-                                <p className="newsletter-message newsletter-error">
-                                    {language === 'en' ? 'Something went wrong. Try again.' : 'Algo salió mal. Inténtalo de nuevo.'}
+                                <p className="newsletter-message newsletter-error" role="alert">
+                                    {!MAILING_LIST_SCRIPT_URL
+                                        ? (language === 'en'
+                                            ? 'The mailing list is not configured on this preview build.'
+                                            : 'La lista de correo no está configurada en esta vista previa.')
+                                        : (language === 'en'
+                                            ? 'Something went wrong. Try again in a moment.'
+                                            : 'Algo salió mal. Inténtalo de nuevo en un momento.')}
                                 </p>
                             )}
                         </div>
@@ -82,7 +93,7 @@ const Footer = () => {
                         <h4>{language === 'en' ? 'Explore' : 'Explorar'}</h4>
                         <ul className="footer-links">
                             <li><Link to="/about">{language === 'en' ? 'Biography' : 'Biografía'}</Link></li>
-                            <li><Link to="/performances">{language === 'en' ? 'Concerts' : 'Conciertos'}</Link></li>
+                            <li><Link to="/news-and-events">{language === 'en' ? 'News and Events' : 'Noticias y Eventos'}</Link></li>
                             <li><Link to="/services">{language === 'en' ? 'Services' : 'Servicios'}</Link></li>
                         </ul>
                     </div>
@@ -91,7 +102,9 @@ const Footer = () => {
                     <div className="footer-section booking-section">
                         <h4>{language === 'en' ? 'Booking & Commissions' : 'Contrataciones y Encargos'}</h4>
                         <ul className="footer-links">
-                            <li><Link to="/contact?type=concert">{language === 'en' ? 'Book a performance' : 'Reservar actuación'}</Link></li>
+                            <li className="footer-link-primary">
+                                <Link to="/contact?type=concert">{language === 'en' ? 'Book a performance' : 'Reservar actuación'}</Link>
+                            </li>
                             <li><Link to="/contact?type=commission">{language === 'en' ? 'Commission work' : 'Encargar obra'}</Link></li>
                             <li><Link to="/contact?type=private">{language === 'en' ? 'Private events' : 'Eventos privados'}</Link></li>
                             <li><a href="/press-kit.pdf" download>{language === 'en' ? 'Download EPK' : 'Descargar EPK'}</a></li>

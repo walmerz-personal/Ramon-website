@@ -7,7 +7,7 @@ import Footer from './components/Footer';
 import AudioPlayer from './components/AudioPlayer';
 import Home from './pages/Home';
 import About from './pages/About';
-import Performances from './pages/Performances';
+import NewsEvents from './pages/NewsEvents';
 import Store from './pages/Store';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
@@ -23,7 +23,8 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
-                <Route path="/performances" element={<Performances />} />
+                <Route path="/news-and-events" element={<NewsEvents />} />
+                <Route path="/performances" element={<Navigate to="/news-and-events" replace />} />
                 <Route path="/commissions" element={<Navigate to="/services#commissions" replace />} />
                 <Route path="/store" element={<Store />} />
                 <Route path="/services" element={<Services />} />

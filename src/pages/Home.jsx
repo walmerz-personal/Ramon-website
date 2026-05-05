@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Music, Film } from 'lucide-react';
 import Hero from '../components/Hero';
 import SEO from '../components/SEO';
+import MediaFeature from '../components/MediaFeature';
 import { useLanguage } from '../context/LanguageContext';
 import './Home.css';
 
@@ -19,11 +20,11 @@ const Home = () => {
     const services = [
         {
             icon: <Music size={40} />,
-            title: language === 'en' ? 'Live performances' : 'Actuaciones en vivo',
+            title: language === 'en' ? 'News and Events' : 'Noticias y Eventos',
             desc: language === 'en'
-                ? 'For concert organizers: piano recitals, orchestral conducting, and featured performances at halls and festivals.'
-                : 'Para organizadores de conciertos: recitales de piano, dirección orquestal y actuaciones en salas y festivales.',
-            link: '/performances'
+                ? 'Upcoming concerts, recent news, and featured performances at halls, cathedrals, and festivals worldwide.'
+                : 'Próximos conciertos, noticias recientes y actuaciones destacadas en salas, catedrales y festivales de todo el mundo.',
+            link: '/news-and-events'
         },
         {
             icon: <Film size={40} />,
@@ -74,6 +75,24 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* Featured composition & portrait */}
+            <section className="section featured-media-section">
+                <div className="container">
+                    <h2 className="section-title">{language === 'en' ? 'Featured composition' : 'Composición destacada'}</h2>
+                    <MediaFeature
+                        videoId="oSRT9QhhB5Y"
+                        photo="/images/ramon/ramon-argerich.jpg"
+                        photoAlt={language === 'en'
+                            ? 'Ramon Catalan with pianist Martha Argerich'
+                            : 'Ramon Catalan con la pianista Martha Argerich'}
+                        caption={language === 'en'
+                            ? 'Ramon Catalan with Martha Argerich'
+                            : 'Ramon Catalan con Martha Argerich'}
+                        watchLabel={language === 'en' ? 'Watch more on YouTube' : 'Ver más en YouTube'}
+                    />
+                </div>
+            </section>
+
             {/* Authority Quote */}
             <section className="section quote-section">
                 <div className="container">
@@ -106,14 +125,18 @@ const Home = () => {
             {/* CTA Section: two CTAs */}
             <section className="section cta-section">
                 <div className="container">
-                    <h2>{language === 'en' ? 'Book a performance or commission work' : 'Reserva una actuación o encarga una obra'}</h2>
-                    <p>{language === 'en' ? 'For concert organizers and filmmakers — get in touch to discuss your project.' : 'Para organizadores de conciertos y cineastas — contacta para hablar de tu proyecto.'}</p>
+                    <h2>{language === 'en' ? 'Let’s find the right fit for your program' : 'Encontremos la opción adecuada para tu programación'}</h2>
+                    <p>
+                        {language === 'en'
+                            ? 'Most presenters start with a live performance. If you are scoring a film or need a custom piece, we can take that path next.'
+                            : 'La mayoría de los programadores empieza con una actuación en vivo. Si buscas música para cine o una pieza a medida, seguimos por ahí.'}
+                    </p>
                     <div className="cta-actions">
                         <Link to="/contact?type=concert" className="btn btn-primary">
                             {language === 'en' ? 'Book a performance' : 'Reservar actuación'}
                         </Link>
-                        <Link to="/services#commissions" className="btn btn-outline-light">
-                            {language === 'en' ? 'Commission work' : 'Encargar obra'} <ArrowRight size={16} />
+                        <Link to="/services#commissions" className="btn-cta-secondary cta-section__secondary">
+                            {language === 'en' ? 'Film or media commission' : 'Encargo cine o medios'} <ArrowRight size={16} aria-hidden />
                         </Link>
                     </div>
                 </div>

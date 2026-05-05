@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Download } from 'lucide-react';
+import MediaFeature from '../components/MediaFeature';
 import { useLanguage } from '../context/LanguageContext';
 import './About.css';
 
@@ -49,6 +50,19 @@ const About = () => {
 
             <div className="container about-content">
                 <div className="bio-section">
+                    <figure className="bio-portrait">
+                        <img
+                            src="/images/ramon/ramon-portrait-ny.jpg"
+                            alt={language === 'en'
+                                ? 'Portrait of Ramon Catalan in New York'
+                                : 'Retrato de Ramon Catalan en Nueva York'}
+                            loading="lazy"
+                        />
+                        <figcaption>
+                            {language === 'en' ? 'Ramon Catalan, New York' : 'Ramon Catalan, Nueva York'}
+                        </figcaption>
+                    </figure>
+
                     <p className="bio-intro">{content.intro}</p>
 
                     <div className="bio-grid">
@@ -78,6 +92,21 @@ const About = () => {
                                 </a>
                             </div>
                         </div>
+                    </div>
+
+                    <div className="bio-listen">
+                        <h3>{language === 'en' ? 'Hear him play' : 'Escúchalo tocar'}</h3>
+                        <MediaFeature
+                            videoId="oSRT9QhhB5Y"
+                            photo="/images/ramon/ramon-panama-youth.jpg"
+                            photoAlt={language === 'en'
+                                ? 'Ramon Catalan conducting the Florida International University Symphony Orchestra'
+                                : 'Ramon Catalan dirigiendo la Orquesta Sinfónica de Florida International University'}
+                            caption={language === 'en'
+                                ? 'Ramon Catalan in performance'
+                                : 'Ramon Catalan en concierto'}
+                            watchLabel={language === 'en' ? 'Watch on YouTube' : 'Ver en YouTube'}
+                        />
                     </div>
                 </div>
             </div>

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ShoppingCart, Music, Disc } from 'lucide-react';
+import MediaFeature from '../components/MediaFeature';
 import { useLanguage } from '../context/LanguageContext';
 import './Store.css';
 
@@ -47,6 +48,21 @@ const Store = () => {
             </div>
 
             <div className="container store-content">
+                <figure className="store-portrait">
+                    <img
+                        src="/images/ramon/ramon-hands.jpg"
+                        alt={language === 'en'
+                            ? "Ramon Catalan's hands at the piano"
+                            : 'Las manos de Ramon Catalan al piano'}
+                        loading="lazy"
+                    />
+                    <figcaption>
+                        {language === 'en'
+                            ? 'From the recording sessions — Ramon Catalan'
+                            : 'De las sesiones de grabación — Ramon Catalan'}
+                    </figcaption>
+                </figure>
+
                 <div className="products-grid">
                     {products.map(product => (
                         <div key={product.id} className="product-card">
@@ -69,6 +85,23 @@ const Store = () => {
                             </div>
                         </div>
                     ))}
+                </div>
+
+                <div className="store-listen">
+                    <h2 className="store-listen-title">
+                        {language === 'en' ? 'Preview the music' : 'Escucha una muestra'}
+                    </h2>
+                    <MediaFeature
+                        videoId="oSRT9QhhB5Y"
+                        photo="/images/ramon/ramon-9833059.jpg"
+                        photoAlt={language === 'en'
+                            ? "Ramon Catalan performing live"
+                            : "Ramon Catalan interpretando en vivo"}
+                        caption={language === 'en'
+                            ? "Live performance still"
+                            : "Live performance still"}
+                        watchLabel={language === 'en' ? 'Listen on YouTube' : 'Escuchar en YouTube'}
+                    />
                 </div>
             </div>
         </div>

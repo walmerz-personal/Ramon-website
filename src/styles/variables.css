@@ -1,16 +1,18 @@
 :root {
   /* Dark theme: black-led palette */
-  --color-black: #000000;
-  --color-bg-primary: #0a0a0a;
-  --color-bg-secondary: #111111;
-  --color-bg-card: #1a1a1a;
-  --color-white: #ffffff;
-  --color-text-primary: #f5f5f5;
-  --color-text-secondary: #a1a1a1;
-  --color-gold: #c9a227;
+  --color-black: oklch(15% 0.01 70);
+  --color-bg-primary: oklch(18% 0.01 70);
+  --color-bg-secondary: oklch(22% 0.01 70);
+  --color-bg-card: oklch(26% 0.012 70);
+  --color-white: oklch(97% 0.01 70);
+  --color-text-primary: oklch(95% 0.01 70);
+  --color-text-secondary: oklch(76% 0.012 70);
+  --color-gold: oklch(74% 0.13 88);
+  --color-success: oklch(74% 0.14 145);
+  --color-error: oklch(67% 0.18 23);
   /* Semantic alias for "dark" surfaces (headers, strips, etc.) */
-  --color-navy: #111111;
-  --color-ivory: #1a1a1a;
+  --color-navy: oklch(21% 0.012 70);
+  --color-ivory: oklch(29% 0.014 70);
 
   /* Typography */
   --font-serif: 'Playfair Display', serif;
@@ -24,8 +26,8 @@
   --spacing-xl: 4rem;
 
   /* Transitions */
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.3s ease;
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
@@ -52,11 +54,21 @@ a:hover {
   color: var(--color-gold);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
 * {
   box-sizing: border-box;
 }
 
-/* Shared button (outline dark/gold) for use across pages */
+/* Shared buttons — used across Hero, Services, Home, etc. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -67,7 +79,42 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   border-radius: 2px;
-  transition: all var(--transition-normal);
+  transition: color var(--transition-normal), background-color var(--transition-normal), border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.btn-primary {
+  background-color: var(--color-gold);
+  color: var(--color-black);
+  border: 2px solid var(--color-gold);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--color-gold);
+}
+
+/* Secondary conversion path: readable, human, does not compete with .btn-primary */
+.btn-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.2rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--color-text-primary);
+  border: none;
+  border-bottom: 1px solid rgba(245, 240, 226, 0.42);
+  background: transparent;
+  border-radius: 0;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-cta-secondary:hover {
+  color: var(--color-gold);
+  border-bottom-color: var(--color-gold);
 }
 
 .btn-outline-dark {
@@ -79,4 +126,25 @@ a:hover {
 .btn-outline-dark:hover {
   background-color: var(--color-gold);
   color: var(--color-black);
+}
+
+.main-content {
+  padding-bottom: 5rem;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding-bottom: 4.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -71,6 +71,30 @@ textarea:focus {
     color: var(--color-black);
 }
 
+.form-message {
+    margin-top: var(--spacing-md);
+    font-size: 0.95rem;
+}
+
+.form-success {
+    color: var(--color-success);
+}
+
+.form-error {
+    color: var(--color-error);
+}
+
+.field-error {
+    margin-top: var(--spacing-xs);
+    font-size: 0.85rem;
+    color: var(--color-error);
+    line-height: 1.4;
+}
+
+.input-invalid {
+    border-color: rgba(255, 120, 100, 0.55) !important;
+}
+
 @media (max-width: 600px) {
     .form-row {
         flex-direction: column;

@@ -56,6 +56,8 @@
     border: none;
     color: var(--color-black);
     padding: 0.5rem;
+    min-width: 44px;
+    min-height: 44px;
     cursor: pointer;
     border-radius: 2px;
     display: flex;
@@ -78,7 +80,7 @@
 }
 
 .newsletter-error {
-    color: #e57373;
+    color: var(--color-error);
 }
 
 .footer-section h4 {
@@ -112,6 +114,16 @@
     color: var(--color-gold);
 }
 
+.footer-links li.footer-link-primary a {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.footer-links li.footer-link-primary a:hover {
+    color: var(--color-gold);
+}
+
 .social-icons {
     display: flex;
     gap: var(--spacing-md);
@@ -120,13 +132,25 @@
 .social-icons a {
     color: var(--color-text-secondary);
     opacity: 0.9;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
 }
 
 .social-icons a:hover {
     opacity: 1;
     color: var(--color-gold);
     transform: translateY(-2px);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .footer-bottom {

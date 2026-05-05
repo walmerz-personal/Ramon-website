@@ -1,16 +1,22 @@
-.performances-header {
+.news-events-header {
     background-color: var(--color-navy);
     color: var(--color-text-primary);
     padding: var(--spacing-xl) 0;
     text-align: center;
 }
 
-.performances-header h1 {
+.news-events-header h1 {
     color: var(--color-gold);
     margin: 0;
 }
 
-.performances-content {
+.news-events-intro {
+    color: var(--color-text-secondary);
+    margin: var(--spacing-sm) auto 0;
+    max-width: 640px;
+}
+
+.news-events-content {
     padding: var(--spacing-xl) var(--spacing-md);
 }
 
@@ -31,7 +37,8 @@
     cursor: pointer;
     font-family: var(--font-sans);
     font-size: 0.9rem;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    min-height: 44px;
 }
 
 .filter-btn:hover,
@@ -52,16 +59,17 @@
 .event-card {
     display: flex;
     align-items: center;
-    background-color: var(--color-bg-card);
+    background-color: transparent;
     padding: var(--spacing-md);
     border-radius: 4px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: transform var(--transition-fast);
+    border: 1px solid rgba(245, 240, 226, 0.14);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .event-card:hover {
-    transform: translateX(5px);
+    transform: translateY(-2px);
+    border-color: rgba(201, 162, 39, 0.4);
+    background-color: rgba(201, 162, 39, 0.05);
 }
 
 .event-date-badge {
@@ -92,6 +100,7 @@
 
 .event-info {
     flex: 1;
+    min-width: 0;
 }
 
 .event-meta {
@@ -129,6 +138,7 @@
     gap: 0.5rem;
     background-color: var(--color-gold);
     color: var(--color-black);
+    min-height: 44px;
 }
 
 .btn-ticket:hover {

@@ -10,8 +10,48 @@
     margin-bottom: var(--spacing-sm);
 }
 
+.services-header-lede {
+    font-size: 1.15rem;
+    line-height: 1.55;
+    max-width: 42rem;
+    margin: 0 auto;
+    opacity: 0.92;
+}
+
 .services-content {
     padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.services-portrait {
+    margin: 0 auto var(--spacing-xl);
+    max-width: 900px;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--color-bg-secondary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(201, 162, 39, 0.15);
+}
+
+.services-portrait img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.services-portrait figcaption {
+    padding: 0.65rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    background-color: var(--color-bg-card);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+.commissions-listen {
+    margin: var(--spacing-xl) 0;
 }
 
 .services-list {
@@ -26,11 +66,10 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-xl);
-    background-color: var(--color-bg-card);
+    background: linear-gradient(90deg, rgba(201, 162, 39, 0.1), rgba(201, 162, 39, 0.02));
     padding: var(--spacing-xl);
     border-radius: 4px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 162, 39, 0.3);
 }
 
 .service-item.reverse {
@@ -108,10 +147,10 @@
 }
 
 .services-commissions-section .offer-card {
-    background-color: var(--color-bg-card);
+    background: rgba(245, 240, 226, 0.03);
     padding: var(--spacing-lg);
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 240, 226, 0.18);
     text-align: center;
 }
 
@@ -173,7 +212,8 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border-radius: 2px;
-    transition: all var(--transition-normal);
+    transition: color var(--transition-normal), background-color var(--transition-normal), transform var(--transition-normal);
+    min-height: 44px;
 }
 
 .services-commissions-section .btn-commissions:hover {

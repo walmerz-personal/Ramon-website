@@ -92,41 +92,8 @@
     display: flex;
     gap: var(--spacing-md);
     justify-content: center;
-}
-
-.btn {
-    display: inline-flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    padding: 1rem 2rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 2px;
-    transition: all var(--transition-normal);
-}
-
-.btn-primary {
-    background-color: var(--color-gold);
-    color: var(--color-black);
-    border: 2px solid var(--color-gold);
-}
-
-.btn-primary:hover {
-    background-color: transparent;
-    color: var(--color-gold);
-}
-
-.btn-outline {
-    background-color: transparent;
-    color: var(--color-text-primary);
-    border: 2px solid rgba(255, 255, 255, 0.8);
-}
-
-.btn-outline:hover {
-    background-color: var(--color-text-primary);
-    color: var(--color-black);
+    flex-wrap: wrap;
 }
 
 @keyframes fadeIn {
@@ -161,11 +128,12 @@
     .hero-actions {
         flex-direction: column;
         width: 100%;
-        max-width: 300px;
+        max-width: 320px;
         margin: 0 auto;
     }
 
-    .btn {
+    .hero-actions .btn-primary,
+    .hero-actions .btn-cta-secondary {
         width: 100%;
         justify-content: center;
     }

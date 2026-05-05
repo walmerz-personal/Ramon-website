@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, MapPin, Clock } from 'lucide-react';
+import { Mail, MapPin, Clock, PlayCircle } from 'lucide-react';
 import BookingForm from '../components/BookingForm';
 import { useLanguage } from '../context/LanguageContext';
 import './Contact.css';
@@ -13,6 +13,29 @@ const Contact = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
+    const inquiryContext = {
+        concert: language === 'en'
+            ? 'You are sending an inquiry about a live performance.'
+            : 'Estás enviando una consulta sobre una actuación en vivo.',
+        commission: language === 'en'
+            ? 'You are reaching out about a commission or film score.'
+            : 'Estás escribiendo sobre un encargo o música para cine.',
+        private: language === 'en'
+            ? 'You are asking about a private event or wedding.'
+            : 'Estás preguntando por un evento privado o una boda.',
+        sacred: language === 'en'
+            ? 'You are asking about sacred music or a church service.'
+            : 'Estás preguntando por música sacra o un servicio litúrgico.',
+        conducting: language === 'en'
+            ? 'You are inquiring about conducting.'
+            : 'Estás consultando sobre dirección orquestal.',
+        other: language === 'en'
+            ? 'Tell me more below — I read every message.'
+            : 'Cuéntame más abajo — leo cada mensaje.',
+    };
+
+    const contextLine = inquiryContext[type] ?? inquiryContext.other;
 
     const faqs = [
         {
@@ -30,13 +53,25 @@ const Contact = () => {
             <div className="contact-header">
                 <div className="container">
                     <h1>{language === 'en' ? 'Contact & Booking' : 'Contacto y Contrataciones'}</h1>
-                    <p>{language === 'en' ? 'Book a live performance or commission original work for film and media. For concert organizers and filmmakers.' : 'Reserva una actuación en vivo o encarga una obra original para cine y medios. Para organizadores de conciertos y cineastas.'}</p>
+                    <p className="contact-header-lede">
+                        {language === 'en'
+                            ? 'Write a note — expect a thoughtful reply within a day. Share dates, city, and what you hope the audience will feel.'
+                            : 'Escríbeme — tendrás una respuesta considerada en un día. Comparte fechas, ciudad y qué esperas que sienta el público.'}
+                    </p>
                 </div>
             </div>
 
             <div className="container contact-content">
                 <div className="contact-grid">
                     <div className="contact-info">
+                        <figure className="contact-portrait">
+                            <img
+                                src="/images/ramon/ramon-portrait-ny.jpg"
+                                alt={language === 'en' ? 'Portrait of Ramon Catalan' : 'Retrato de Ramon Catalan'}
+                                loading="lazy"
+                            />
+                        </figure>
+
                         <div className="info-card">
                             <h3>{language === 'en' ? 'Direct Contact' : 'Contacto Directo'}</h3>
                             <div className="info-item">
@@ -51,27 +86,45 @@ const Contact = () => {
                                 <Clock className="icon" size={20} />
                                 <span>{language === 'en' ? 'Response within 24 hours' : 'Respuesta en 24 horas'}</span>
                             </div>
+                            <div className="info-item">
+                                <PlayCircle className="icon" size={20} />
+                                <a
+                                    href="https://www.youtube.com/@Catalan1975"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {language === 'en' ? 'Watch on YouTube' : 'Ver en YouTube'}
+                                </a>
+                            </div>
                         </div>
 
                         <div className="faq-section">
-                            <h3>{language === 'en' ? 'Frequently Asked Questions' : 'Preguntas Frecuentes'}</h3>
+                            <h3>{language === 'en' ? 'Frequently asked questions' : 'Preguntas frecuentes'}</h3>
                             <div className="faq-list">
                                 {faqs.map((faq, index) => (
-                                    <div key={index} className="faq-item">
-                                        <h4>{faq.q}</h4>
+                                    <details key={index} className="faq-details">
+                                        <summary>{faq.q}</summary>
                                         <p>{faq.a}</p>
-                                    </div>
+                                    </details>
                                 ))}
                             </div>
                         </div>
                     </div>
 
                     <div className="booking-section">
+                        <p className="contact-context-line" role="status">
+                            {contextLine}{' '}
+                            <span className="contact-context-hint">
+                                {language === 'en'
+                                    ? 'Change the inquiry type below if your plans shift.'
+                                    : 'Cambia el tipo de consulta abajo si tus planes cambian.'}
+                            </span>
+                        </p>
                         <h2>{language === 'en' ? 'Send an inquiry' : 'Enviar una consulta'}</h2>
                         <p className="form-intro">
                             {language === 'en'
-                                ? 'Tell me about your event or project — concert, commission, or collaboration.'
-                                : 'Cuéntame sobre tu evento o proyecto — concierto, encargo o colaboración.'}
+                                ? 'Share what you are imagining — venue, timeline, and repertoire if you know it. There is no wrong level of detail.'
+                                : 'Cuéntame qué imaginas — sala, plazos y repertorio si ya lo tienes. No hay un nivel de detalle incorrecto.'}
                         </p>
                         <BookingForm defaultType={type} />
                     </div>

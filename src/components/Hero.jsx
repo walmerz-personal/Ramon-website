@@ -39,8 +39,8 @@ const Hero = () => {
                     <Link to="/contact?type=concert" className="btn btn-primary">
                         {language === 'en' ? 'Book a performance' : 'Reservar actuación'}
                     </Link>
-                    <Link to="/services#commissions" className="btn btn-outline">
-                        {language === 'en' ? 'Commission work' : 'Encargar obra'} <ArrowRight size={16} />
+                    <Link to="/services#commissions" className="btn-cta-secondary">
+                        {language === 'en' ? 'Film or media commission' : 'Encargo cine o medios'} <ArrowRight size={16} aria-hidden />
                     </Link>
                 </div>
             </div>
