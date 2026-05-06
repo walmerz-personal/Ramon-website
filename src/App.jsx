@@ -11,6 +11,7 @@ import NewsEvents from './pages/NewsEvents';
 import Store from './pages/Store';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
+import PageTransition from './components/PageTransition';
 
 function App() {
   return (
@@ -21,14 +22,16 @@ function App() {
             <Header />
             <main className="main-content">
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/news-and-events" element={<NewsEvents />} />
-                <Route path="/performances" element={<Navigate to="/news-and-events" replace />} />
-                <Route path="/commissions" element={<Navigate to="/services#commissions" replace />} />
-                <Route path="/store" element={<Store />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/contact" element={<Contact />} />
+                <Route element={<PageTransition />}>
+                  <Route index element={<Home />} />
+                  <Route path="about" element={<About />} />
+                  <Route path="news-and-events" element={<NewsEvents />} />
+                  <Route path="performances" element={<Navigate to="/news-and-events" replace />} />
+                  <Route path="commissions" element={<Navigate to="/services#commissions" replace />} />
+                  <Route path="store" element={<Store />} />
+                  <Route path="services" element={<Services />} />
+                  <Route path="contact" element={<Contact />} />
+                </Route>
               </Routes>
             </main>
             <Footer />

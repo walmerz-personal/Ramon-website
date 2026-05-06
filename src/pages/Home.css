@@ -15,6 +15,16 @@
     color: var(--color-text-primary);
 }
 
+.section-title::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin: 0.85rem auto 0;
+    background-color: oklch(74% 0.13 88 / 0.55);
+    border-radius: 1px;
+}
+
 /* Credentials Strip */
 .credentials-strip {
     background-color: var(--color-navy);
@@ -35,6 +45,22 @@
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-size: 0.9rem;
+    transition: color var(--transition-fast), letter-spacing 0.35s var(--ease-out-quart);
+}
+
+.credential-item:hover {
+    color: oklch(82% 0.11 88);
+    letter-spacing: 0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .credential-item {
+        transition: color var(--transition-fast);
+    }
+
+    .credential-item:hover {
+        letter-spacing: 0.1em;
+    }
 }
 
 /* Sound blurb */
@@ -71,6 +97,20 @@
     max-width: 800px;
     margin: 0 auto;
     line-height: 1.4;
+    position: relative;
+    padding-top: 0.25rem;
+}
+
+.main-quote__mark {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    line-height: 1;
+    color: var(--color-gold);
+    opacity: 0.22;
+    margin-bottom: 0.35rem;
+    font-style: normal;
+    pointer-events: none;
 }
 
 .main-quote cite {
@@ -116,6 +156,20 @@
     margin-bottom: var(--spacing-md);
 }
 
+.service-icon svg {
+    transition: transform 0.35s var(--ease-out-quart);
+}
+
+.service-card:hover .service-icon svg {
+    transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-card:hover .service-icon svg {
+        transform: none;
+    }
+}
+
 .service-card h3 {
     margin-bottom: var(--spacing-sm);
 }
@@ -132,10 +186,26 @@
     gap: 0.5rem;
     font-weight: 600;
     color: var(--color-text-primary);
+    transition: color var(--transition-fast);
 }
 
 .text-link:hover {
     color: var(--color-gold);
+}
+
+.text-link__arrow {
+    flex-shrink: 0;
+    transition: transform 0.3s var(--ease-out-quart);
+}
+
+.text-link:hover .text-link__arrow {
+    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .text-link:hover .text-link__arrow {
+        transform: none;
+    }
 }
 
 /* Events Preview */

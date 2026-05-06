@@ -96,8 +96,9 @@ const Home = () => {
             {/* Authority Quote */}
             <section className="section quote-section">
                 <div className="container">
-                    <blockquote className="main-quote">
-                        "{testimonials[0].quote}"
+                    <blockquote className="main-quote" lang="en">
+                        <span className="main-quote__mark" aria-hidden="true">{'\u201C'}</span>
+                        {testimonials[0].quote}
                         <cite>— {testimonials[0].author}, <strong>{testimonials[0].role}</strong></cite>
                     </blockquote>
                 </div>
@@ -114,7 +115,8 @@ const Home = () => {
                                 <h3>{service.title}</h3>
                                 <p>{service.desc}</p>
                                 <Link to={service.link} className="text-link">
-                                    {language === 'en' ? 'Learn more' : 'Más información'} <ArrowRight size={16} />
+                                    {language === 'en' ? 'Learn more' : 'Más información'}{' '}
+                                    <ArrowRight className="text-link__arrow" size={16} aria-hidden />
                                 </Link>
                             </div>
                         ))}
@@ -136,7 +138,8 @@ const Home = () => {
                             {language === 'en' ? 'Book a performance' : 'Reservar actuación'}
                         </Link>
                         <Link to="/services#commissions" className="btn-cta-secondary cta-section__secondary">
-                            {language === 'en' ? 'Film or media commission' : 'Encargo cine o medios'} <ArrowRight size={16} aria-hidden />
+                            {language === 'en' ? 'Film or media commission' : 'Encargo cine o medios'}{' '}
+                            <ArrowRight className="text-link__arrow" size={16} aria-hidden />
                         </Link>
                     </div>
                 </div>

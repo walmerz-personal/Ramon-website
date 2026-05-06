@@ -40,7 +40,8 @@ const Hero = () => {
                         {language === 'en' ? 'Book a performance' : 'Reservar actuación'}
                     </Link>
                     <Link to="/services#commissions" className="btn-cta-secondary">
-                        {language === 'en' ? 'Film or media commission' : 'Encargo cine o medios'} <ArrowRight size={16} aria-hidden />
+                        {language === 'en' ? 'Film or media commission' : 'Encargo cine o medios'}{' '}
+                        <ArrowRight className="text-link__arrow" size={16} aria-hidden />
                     </Link>
                 </div>
             </div>

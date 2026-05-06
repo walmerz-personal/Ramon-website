@@ -79,6 +79,12 @@
     color: var(--color-gold);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .newsletter-success {
+        animation: delightReveal 0.45s var(--ease-out-quart) both;
+    }
+}
+
 .newsletter-error {
     color: var(--color-error);
 }

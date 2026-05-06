@@ -25,9 +25,13 @@
   --spacing-lg: 2rem;
   --spacing-xl: 4rem;
 
-  /* Transitions */
-  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Transitions & motion (ease-out curves; see impeccable animate reference) */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s var(--ease-out-expo);
+  --transition-normal: 0.3s var(--ease-out-expo);
+  --motion-hero-enter: 0.65s;
+  --motion-stagger: 0.09s;
 }
 
 body {
@@ -93,6 +97,10 @@ textarea:focus-visible,
   color: var(--color-gold);
 }
 
+.btn:active {
+  transform: scale(0.98);
+}
+
 /* Secondary conversion path: readable, human, does not compete with .btn-primary */
 .btn-cta-secondary {
   display: inline-flex;
@@ -135,6 +143,18 @@ textarea:focus-visible,
 @media (max-width: 768px) {
   .main-content {
     padding-bottom: 4.25rem;
+  }
+}
+
+@keyframes delightReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

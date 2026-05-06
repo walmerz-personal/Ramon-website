@@ -80,6 +80,12 @@ textarea:focus {
     color: var(--color-success);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .form-success {
+        animation: delightReveal 0.5s var(--ease-out-quart) both;
+    }
+}
+
 .form-error {
     color: var(--color-error);
 }
