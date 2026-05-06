@@ -8,6 +8,21 @@
     justify-content: center;
     text-align: center;
     color: var(--color-white);
+    /* Scroll-parallax: --hero-parallax-progress is 0–1, set from JS (reliable vs scroll-timeline quirks) */
+    --hero-parallax-progress: 0;
+    --parallax-deep: 88px;
+    --parallax-mid: 58px;
+    --parallax-soft: 38px;
+    --parallax-fine: 24px;
+    --parallax-shallow: 14px;
+}
+
+.hero-filter-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .hero-video-wrap {
@@ -38,8 +53,37 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.42);
     z-index: 1;
+}
+
+.hero-grain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    filter: url(#hero-grain-filter);
+}
+
+.hero-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 92% 72% at 50% 40%,
+        transparent 18%,
+        oklch(11% 0.02 70 / 0.62) 100%
+    );
+    mix-blend-mode: multiply;
 }
 
 .hero-content {
@@ -47,6 +91,35 @@
     z-index: 2;
     max-width: 800px;
     padding: 0 var(--spacing-md);
+}
+
+.hero-scroll-layer--deep {
+    --hero-parallax-travel: var(--parallax-deep);
+}
+
+.hero-scroll-layer--mid {
+    --hero-parallax-travel: var(--parallax-mid);
+}
+
+.hero-scroll-layer--soft {
+    --hero-parallax-travel: var(--parallax-soft);
+}
+
+.hero-scroll-layer--fine {
+    --hero-parallax-travel: var(--parallax-fine);
+}
+
+.hero-scroll-layer--shallow {
+    --hero-parallax-travel: var(--parallax-shallow);
+}
+
+.hero-scroll-layer {
+    transform: translate3d(
+        0,
+        calc(-1 * var(--hero-parallax-travel) * var(--hero-parallax-progress, 0)),
+        0
+    );
+    will-change: transform;
 }
 
 .hero-title {
@@ -146,6 +219,15 @@
 
 @media (prefers-reduced-motion: reduce) {
 
+    .hero-scroll-layer {
+        transform: none !important;
+        will-change: auto;
+    }
+
+    .hero-grain {
+        opacity: 0.02;
+    }
+
     .hero-title,
     .hero-tagline {
         animation: none;
@@ -168,6 +250,14 @@
 }
 
 @media (max-width: 768px) {
+    .hero {
+        --parallax-deep: 48px;
+        --parallax-mid: 32px;
+        --parallax-soft: 22px;
+        --parallax-fine: 14px;
+        --parallax-shallow: 8px;
+    }
+
     .hero-title {
         font-size: 2.5rem;
     }
