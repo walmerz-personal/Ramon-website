@@ -20,6 +20,55 @@
     padding: var(--spacing-xl) var(--spacing-md);
 }
 
+.winterreise-featured {
+    margin-bottom: var(--spacing-xl);
+}
+
+.winterreise-featured__title {
+    margin: 0 0 var(--spacing-sm);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--color-gold);
+    letter-spacing: 0.02em;
+}
+
+.winterreise-featured__intro {
+    margin: 0 auto var(--spacing-lg);
+    max-width: 640px;
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+}
+
+.winterreise-featured__playlist-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-lg);
+}
+
+.winterreise-featured__playlist-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-gold);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    text-decoration: none;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.winterreise-featured__playlist-link:hover {
+    color: var(--color-gold);
+    border-bottom-color: var(--color-gold);
+}
+
 .filters {
     display: flex;
     justify-content: center;

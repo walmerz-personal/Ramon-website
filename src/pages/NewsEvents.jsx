@@ -1,9 +1,40 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, Ticket } from 'lucide-react';
+import { MapPin, Clock, Ticket, PlayCircle } from 'lucide-react';
 import MediaFeature from '../components/MediaFeature';
+import VideoEmbedGrid from '../components/VideoEmbedGrid';
 import { useLanguage } from '../context/LanguageContext';
 import './NewsEvents.css';
+
+const WINTERREISE_PLAYLIST_ID = 'PLKlb8yENSE1x6SksgreMiUhSDX8DJE2IK';
+const WINTERREISE_FEATURE_VIDEO_ID = 'v8Oa4JYmM2g';
+
+const WINTERREISE_COPY = {
+    en: {
+        sectionTitle: "Schubert's Winterreise",
+        intro:
+            'Selections from Franz Schubert’s song cycle Winterreise — from the same concert series on YouTube.',
+        mediaCaption: 'Winterreise — live performance with piano.',
+        gridIframeTitles: [
+            'Winterreise — concert recording (excerpt two)',
+            'Winterreise — concert recording (excerpt three)',
+        ],
+        openYoutube: 'Open on YouTube',
+        playlistCta: 'Watch the full playlist on YouTube',
+    },
+    es: {
+        sectionTitle: 'Winterreise de Schubert',
+        intro:
+            'Selecciones del ciclo de canciones Winterreise de Franz Schubert — de la misma serie de conciertos en YouTube.',
+        mediaCaption: 'Winterreise — interpretación en vivo con piano.',
+        gridIframeTitles: [
+            'Winterreise — grabación de concierto (extracto dos)',
+            'Winterreise — grabación de concierto (extracto tres)',
+        ],
+        openYoutube: 'Abrir en YouTube',
+        playlistCta: 'Ver la lista completa en YouTube',
+    },
+};
 
 const NewsEvents = () => {
     const { language } = useLanguage();
@@ -60,6 +91,21 @@ const NewsEvents = () => {
         ? events
         : events.filter(event => event.type === filter);
 
+    const w = WINTERREISE_COPY[language === 'en' ? 'en' : 'es'];
+
+    const winterreiseGridItems = [
+        {
+            videoId: 'Cx-9z4qo8vA',
+            title: w.gridIframeTitles[0],
+            linkText: w.openYoutube,
+        },
+        {
+            videoId: '5oEZ4sMpCyk',
+            title: w.gridIframeTitles[1],
+            linkText: w.openYoutube,
+        },
+    ];
+
     return (
         <div className="news-events-page">
             <div className="news-events-header">
@@ -74,17 +120,33 @@ const NewsEvents = () => {
             </div>
 
             <div className="container news-events-content">
-                <MediaFeature
-                    videoId="oSRT9QhhB5Y"
-                    photo="/images/ramon/ramon-9833059.jpg"
-                    photoAlt={language === 'en'
-                        ? 'Ramon Catalan on stage during a live performance'
-                        : 'Ramon Catalan en escena durante una actuación en vivo'}
-                    caption={language === 'en'
-                        ? 'Featured performance — watch a recent recital and original work.'
-                        : 'Actuación destacada — mira un recital reciente y una obra original.'}
-                    watchLabel={language === 'en' ? 'Watch more on YouTube' : 'Ver más en YouTube'}
-                />
+                <section className="winterreise-featured" aria-labelledby="winterreise-heading">
+                    <h2 id="winterreise-heading" className="winterreise-featured__title">
+                        {w.sectionTitle}
+                    </h2>
+                    <p className="winterreise-featured__intro">{w.intro}</p>
+
+                    <MediaFeature
+                        variant="stack"
+                        videoId={WINTERREISE_FEATURE_VIDEO_ID}
+                        caption={w.mediaCaption}
+                        watchLabel={language === 'en' ? 'Watch on YouTube' : 'Ver en YouTube'}
+                    />
+
+                    <VideoEmbedGrid items={winterreiseGridItems} />
+
+                    <div className="winterreise-featured__playlist-cta">
+                        <a
+                            className="winterreise-featured__playlist-link"
+                            href={`https://www.youtube.com/playlist?list=${WINTERREISE_PLAYLIST_ID}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <PlayCircle size={18} aria-hidden />
+                            <span>{w.playlistCta}</span>
+                        </a>
+                    </div>
+                </section>
 
                 <div className="filters">
                     <button

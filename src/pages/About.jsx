@@ -4,6 +4,27 @@ import MediaFeature from '../components/MediaFeature';
 import { useLanguage } from '../context/LanguageContext';
 import './About.css';
 
+const ABOUT_GALLERY_COPY = {
+    en: {
+        heading: 'Gallery',
+        stageCaption: 'On stage beside a Steinway grand piano.',
+        stageAlt:
+            'Performer on stage beside a Steinway grand piano, acknowledging the audience.',
+        portraitCaption: 'In the studio.',
+        portraitAlt:
+            'Portrait in formal attire with scarf and conductor’s baton.',
+    },
+    es: {
+        heading: 'Galería',
+        stageCaption: 'En escena junto a un piano Steinway.',
+        stageAlt:
+            'Intérprete en escena junto a un piano de cola Steinway, saludando al público.',
+        portraitCaption: 'En el estudio.',
+        portraitAlt:
+            'Retrato en vestimenta formal con bufanda y batuta de director.',
+    },
+};
+
 const About = () => {
     const { language } = useLanguage();
 
@@ -39,6 +60,7 @@ const About = () => {
     };
 
     const content = language === 'en' ? bio.en : bio.es;
+    const gallery = ABOUT_GALLERY_COPY[language === 'en' ? 'en' : 'es'];
 
     return (
         <div className="about-page">
@@ -93,6 +115,28 @@ const About = () => {
                             </div>
                         </div>
                     </div>
+
+                    <section className="about-gallery" aria-labelledby="about-gallery-heading">
+                        <h3 id="about-gallery-heading">{gallery.heading}</h3>
+                        <div className="about-gallery__grid">
+                            <figure className="about-gallery__figure">
+                                <img
+                                    src="/images/ramon/ramon-winterreise-stage.png"
+                                    alt={gallery.stageAlt}
+                                    loading="lazy"
+                                />
+                                <figcaption>{gallery.stageCaption}</figcaption>
+                            </figure>
+                            <figure className="about-gallery__figure">
+                                <img
+                                    src="/images/ramon/ramon-winterreise-portrait.png"
+                                    alt={gallery.portraitAlt}
+                                    loading="lazy"
+                                />
+                                <figcaption>{gallery.portraitCaption}</figcaption>
+                            </figure>
+                        </div>
+                    </section>
 
                     <div className="bio-listen">
                         <h3>{language === 'en' ? 'Hear him play' : 'Escúchalo tocar'}</h3>
